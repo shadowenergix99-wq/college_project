@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Explore concise, practical guides to HTML, CSS, JavaScript, Git, and GitHub Pages.">
+  <title>Study Library — DevPath</title>
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DevPath home"><span class="brand-mark" aria-hidden="true">d<span>.</span></span><span>devpath<span class="brand-period">.</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">My planner</a>
+        <a class="nav-link active" href="page2.html" aria-current="page">Study library</a>
+        <a class="nav-link" href="page3.html">Grade calculator</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <a class="avatar-link" href="page3.html" aria-label="Open grade calculator">S</a>
+        <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav shell" id="primary-navigation">
+      <a class="nav-link" href="index.html">My planner</a>
+      <a class="nav-link active" href="page2.html" aria-current="page">Study library</a>
+      <a class="nav-link" href="page3.html">Grade calculator</a>
+    </div>
+  </header>
+  <main class="shell page-content library-page">
+    <section class="subpage-hero library-hero">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>THE STUDY LIBRARY</p>
+        <h1>Learn the <span class="text-accent">foundations.</span></h1>
+        <p class="welcome-copy">A friendly starting point for the tools behind the web. Pick a topic, take one idea at a time.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="hero-art-orbit"></span><span class="hero-art-book">{" }"</span><span class="hero-art-star">✳</span><span class="hero-art-line"></span></div>
+    </section>
+
+    <section class="library-toolbar" aria-label="Study library filters">
+      <div>
+        <p class="eyebrow">FIVE TOPICS, ONE STEP AT A TIME</p>
+        <h2>Choose what to explore</h2>
+      </div>
+      <label class="search-box library-search-box">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13 13 4 4"></path></svg>
+        <span class="sr-only">Search library topics</span>
+        <input id="resource-search" type="search" placeholder="Search a topic">
+      </label>
+    </section>
+    <div class="resource-filters" role="group" aria-label="Filter topics by category">
+      <button class="filter-tab active" type="button" data-resource-filter="all" aria-pressed="true">All topics <span>05</span></button>
+      <button class="filter-tab" type="button" data-resource-filter="markup" aria-pressed="false">HTML</button>
+      <button class="filter-tab" type="button" data-resource-filter="design" aria-pressed="false">CSS</button>
+      <button class="filter-tab" type="button" data-resource-filter="code" aria-pressed="false">JavaScript</button>
+      <button class="filter-tab" type="button" data-resource-filter="workflow" aria-pressed="false">Git &amp; GitHub</button>
+    </div>
+    <p class="library-results" id="resource-results" aria-live="polite">Showing 5 topics</p>
+    <p class="form-message library-storage-message" id="bookmark-message" role="status" aria-live="polite"></p>
+
+    <section class="resource-grid" id="resource-grid" aria-label="Web development topics">
+      <article class="resource-card" data-resource-card data-category="markup" data-search="html semantic structure elements accessibility forms">
+        <div class="resource-card-top"><span class="resource-icon resource-icon-peach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5-6 7 6 7m8-14 6 7-6 7m-3-16-2 20"></path></svg></span><span class="topic-number">01 / 05</span></div>
+        <p class="resource-kicker">MARKUP · 8 MIN READ</p>
+        <h3>HTML: give your ideas structure</h3>
+        <p class="resource-description">Learn how headings, links, lists, and semantic elements give a web page its meaning.</p>
+        <div class="takeaway"><span class="takeaway-label">TRY THIS</span><p>Build a simple page with a header, main section, and footer.</p></div>
+        <div class="resource-card-footer"><span class="topic-tag tag-peach">Start with the structure</span><button class="bookmark-button" type="button" data-bookmark-id="html" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v14l-5-3-5 3v-14Z"></path></svg><span>Save</span></button></div>
+      </article>
+      <article class="resource-card" data-resource-card data-category="design" data-search="css tailwind styles layout responsive design">
+        <div class="resource-card-top"><span class="resource-icon resource-icon-lilac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5m-18 5 9 5 9-5"></path></svg></span><span class="topic-number">02 / 05</span></div>
+        <p class="resource-kicker">DESIGN · 10 MIN READ</p>
+        <h3>CSS: make it feel like yours</h3>
+        <p class="resource-description">Explore color, spacing, typography, and responsive layouts that adapt to every screen.</p>
+        <div class="takeaway"><span class="takeaway-label">TRY THIS</span><p>Change a card's padding and color, then resize your browser.</p></div>
+        <div class="resource-card-footer"><span class="topic-tag tag-lilac">Style with intention</span><button class="bookmark-button" type="button" data-bookmark-id="css" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v14l-5-3-5 3v-14Z"></path></svg><span>Save</span></button></div>
+      </article>
+      <article class="resource-card" data-resource-card data-category="code" data-search="javascript vanilla logic interactivity dom events">
+        <div class="resource-card-top"><span class="resource-icon resource-icon-yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4m8-8 4 4-4 4m-3-11-2 14"></path></svg></span><span class="topic-number">03 / 05</span></div>
+        <p class="resource-kicker">INTERACTIVITY · 12 MIN READ</p>
+        <h3>JavaScript: bring pages to life</h3>
+        <p class="resource-description">Use variables, functions, and events to respond to what people do on your page.</p>
+        <div class="takeaway"><span class="takeaway-label">TRY THIS</span><p>Make a button update a message when someone clicks it.</p></div>
+        <div class="resource-card-footer"><span class="topic-tag tag-yellow">One click at a time</span><button class="bookmark-button" type="button" data-bookmark-id="javascript" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v14l-5-3-5 3v-14Z"></path></svg><span>Save</span></button></div>
+      </article>
+      <article class="resource-card" data-resource-card data-category="workflow" data-search="git github version control commits repository collaboration">
+        <div class="resource-card-top"><span class="resource-icon resource-icon-mint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2"></circle><circle cx="17" cy="18" r="2"></circle><circle cx="17" cy="6" r="2"></circle><path d="M7 8v8a2 2 0 0 0 2 2h6m2-10v8M9 6h6"></path></svg></span><span class="topic-number">04 / 05</span></div>
+        <p class="resource-kicker">WORKFLOW · 9 MIN READ</p>
+        <h3>Git &amp; GitHub: keep your work safe</h3>
+        <p class="resource-description">Understand how version history helps you save progress and share your code.</p>
+        <div class="takeaway"><span class="takeaway-label">TRY THIS</span><p>Save a small change with a clear, descriptive commit message.</p></div>
+        <div class="resource-card-footer"><span class="topic-tag tag-mint">Save your progress</span><button class="bookmark-button" type="button" data-bookmark-id="git" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v14l-5-3-5 3v-14Z"></path></svg><span>Save</span></button></div>
+      </article>
+      <article class="resource-card" data-resource-card data-category="workflow" data-search="github pages deployment publish website host live site">
+        <div class="resource-card-top"><span class="resource-icon resource-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 16V9l7-5 7 5v7"></path><path d="M9 16v-4h6v4m-3-4v4"></path></svg></span><span class="topic-number">05 / 05</span></div>
+        <p class="resource-kicker">PUBLISHING · 7 MIN READ</p>
+        <h3>GitHub Pages: share what you build</h3>
+        <p class="resource-description">Turn a repository into a simple live website and let others see your project.</p>
+        <div class="takeaway"><span class="takeaway-label">TRY THIS</span><p>Publish an index.html page from your repository's main branch.</p></div>
+        <div class="resource-card-footer"><span class="topic-tag tag-blue">From local to live</span><button class="bookmark-button" type="button" data-bookmark-id="pages" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10v14l-5-3-5 3v-14Z"></path></svg><span>Save</span></button></div>
+      </article>
+      <div class="empty-state library-empty hidden" id="resource-empty"><span class="empty-icon">⌕</span><h3>No matching topics</h3><p>Try another search or choose a different filter.</p></div>
+    </section>
+    <section class="library-cta">
+      <div><p class="eyebrow">READY FOR A STUDY SESSION?</p><h2>Turn a new idea into a small plan.</h2><p>Add a topic to your planner and keep your learning moving.</p></div>
+      <a class="button button-dark" href="index.html#task-form">Open my planner <span aria-hidden="true">→</span></a>
+    </section>
+    <footer class="site-footer"><span>Made for curious minds.</span><span>© <span class="current-year"></span> DevPath Student Studio</span></footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

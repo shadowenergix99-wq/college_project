@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="A calm, practical study space for planning your semester and learning web development.">
+  <title>DevPath — Your semester, in focus</title>
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DevPath home">
+        <span class="brand-mark" aria-hidden="true">d<span>.</span></span>
+        <span>devpath<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html" aria-current="page">My planner</a>
+        <a class="nav-link" href="page2.html">Study library</a>
+        <a class="nav-link" href="page3.html">Grade calculator</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <a class="avatar-link" href="page3.html" aria-label="Open grade calculator">S</a>
+        <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav shell" id="primary-navigation">
+      <a class="nav-link active" href="index.html" aria-current="page">My planner</a>
+      <a class="nav-link" href="page2.html">Study library</a>
+      <a class="nav-link" href="page3.html">Grade calculator</a>
+    </div>
+  </header>
+
+  <main class="shell page-content">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span id="current-date">YOUR STUDY SPACE</span></p>
+        <h1>Your semester,<br class="mobile-break"> <span class="text-accent">in focus.</span></h1>
+        <p class="welcome-copy">A little structure goes a long way. Make room for the work that matters.</p>
+      </div>
+      <a class="button button-dark welcome-cta" href="#task-form">
+        <span>Plan a study session</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"></path></svg>
+      </a>
+    </section>
+
+    <section class="stats-grid" aria-label="Study overview">
+      <article class="stat-card stat-card-primary">
+        <div class="stat-top"><span class="stat-icon stat-icon-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-9 4h10M6 4v16h12V4M9 12h6m-6 4h4"></path></svg></span><span class="stat-label">ON YOUR LIST</span></div>
+        <p class="stat-value tabular-nums" id="task-total">0</p>
+        <p class="stat-caption">study sessions planned</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path><circle cx="12" cy="12" r="9"></circle></svg></span><span class="stat-label">COMPLETED</span></div>
+        <p class="stat-value tabular-nums" id="task-completed">0</p>
+        <p class="stat-caption">small wins add up</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8m-8 4h8"></path></svg></span><span class="stat-label">STUDY LIBRARY</span></div>
+        <p class="stat-value tabular-nums">05</p>
+        <p class="stat-caption">web foundations to explore</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Study planner">
+      <div class="panel planner-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2>Study planner</h2>
+          </div>
+          <span class="soft-badge"><span class="live-dot"></span> SAVED ON THIS DEVICE</span>
+        </div>
+
+        <form class="task-form" id="task-form">
+          <div class="form-heading">
+            <h3 id="task-form-heading">Add a study session</h3>
+            <button class="text-button hidden" id="cancel-task-edit" type="button">Cancel edit</button>
+          </div>
+          <label class="sr-only" for="task-title">Study session title</label>
+          <input class="text-input task-title-input" id="task-title" name="title" type="text" maxlength="80" placeholder="What would you like to work on?" required>
+          <div class="form-row">
+            <div class="field-wrap">
+              <label class="field-label" for="task-topic">TOPIC</label>
+              <select class="text-input" id="task-topic" name="topic" required>
+                <option value="HTML">HTML</option>
+                <option value="CSS & Tailwind">CSS &amp; Tailwind</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Git & GitHub">Git &amp; GitHub</option>
+                <option value="Revision">Revision</option>
+              </select>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label" for="task-date">DUE DATE</label>
+              <input class="text-input" id="task-date" name="dueDate" type="date">
+            </div>
+            <div class="field-wrap priority-wrap">
+              <label class="field-label" for="task-priority">PRIORITY</label>
+              <select class="text-input" id="task-priority" name="priority">
+                <option value="Normal">Normal</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <button class="button button-accent submit-task" type="submit" id="task-submit">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-6-6h12"></path></svg>
+              <span>Add session</span>
+            </button>
+          </div>
+          <p class="form-message" id="task-form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="task-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter study sessions">
+            <button class="filter-tab active" type="button" data-task-filter="all" aria-pressed="true">All</button>
+            <button class="filter-tab" type="button" data-task-filter="active" aria-pressed="false">To do</button>
+            <button class="filter-tab" type="button" data-task-filter="completed" aria-pressed="false">Done</button>
+          </div>
+          <label class="search-box task-search-box">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13 13 4 4"></path></svg>
+            <span class="sr-only">Search study sessions</span>
+            <input id="task-search" type="search" placeholder="Search sessions">
+          </label>
+        </div>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+        <div class="planner-footer">
+          <span id="task-count-label">0 sessions</span>
+          <a class="inline-link" href="page2.html">Browse study topics <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <article class="panel progress-panel">
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow">STEADY PROGRESS</p><h2>Your momentum</h2></div>
+            <span class="progress-glyph" aria-hidden="true">↗</span>
+          </div>
+          <p class="progress-copy">Every session you finish is a step forward. Keep showing up for yourself.</p>
+          <div class="progress-meta"><span>Overall completion</span><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Study sessions completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+          <p class="progress-footnote" id="progress-footnote">Add a session to get started.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-illustration" aria-hidden="true">
+            <span class="tip-sun"></span><span class="tip-plant tip-plant-one"></span><span class="tip-plant tip-plant-two"></span><span class="tip-pot"></span>
+          </div>
+          <p class="eyebrow">A GENTLE REMINDER</p>
+          <h3>Progress, not perfection.</h3>
+          <p>Try one focused 25-minute session. A small start is still a start.</p>
+          <a class="tip-link" href="page2.html">Find your next topic <span aria-hidden="true">→</span></a>
+        </article>
+        <a class="grade-promo" href="page3.html">
+          <span class="grade-promo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3V3Z"></path><path d="M10 8h4m-4 4h4"></path></svg></span>
+          <span><strong>Check your grades</strong><small>Use the weighted GPA calculator</small></span>
+          <span class="grade-arrow" aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </section>
+    <footer class="site-footer"><span>Made for curious minds.</span><span>© <span class="current-year"></span> DevPath Student Studio</span></footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

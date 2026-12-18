@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Estimate your weighted grade point average with a simple, device-saved course calculator.">
+  <title>Grade Calculator — DevPath</title>
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DevPath home"><span class="brand-mark" aria-hidden="true">d<span>.</span></span><span>devpath<span class="brand-period">.</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">My planner</a>
+        <a class="nav-link" href="page2.html">Study library</a>
+        <a class="nav-link active" href="page3.html" aria-current="page">Grade calculator</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <a class="avatar-link" href="page3.html" aria-label="Grade calculator">S</a>
+        <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav shell" id="primary-navigation">
+      <a class="nav-link" href="index.html">My planner</a>
+      <a class="nav-link" href="page2.html">Study library</a>
+      <a class="nav-link active" href="page3.html" aria-current="page">Grade calculator</a>
+    </div>
+  </header>
+  <main class="shell page-content calculator-page">
+    <section class="subpage-hero calculator-hero">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>A CLEARER PICTURE</p>
+        <h1>Your effort, <span class="text-accent">in perspective.</span></h1>
+        <p class="welcome-copy">Add your courses and credits to estimate a weighted GPA. Your entries stay in this browser.</p>
+      </div>
+      <div class="grade-stamp" aria-hidden="true"><span>YOUR</span><strong>GPA</strong><span>ESTIMATE</span><i>✳</i></div>
+    </section>
+    <div class="calculator-layout">
+      <section class="panel calculator-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">COURSE OVERVIEW</p><h2>My courses</h2></div>
+          <span class="soft-badge" id="course-count">0 COURSES</span>
+        </div>
+        <form class="course-form" id="course-form">
+          <div class="form-heading">
+            <h3 id="course-form-heading">Add a course</h3>
+            <button class="text-button hidden" id="cancel-course-edit" type="button">Cancel edit</button>
+          </div>
+          <div class="course-fields">
+            <div class="field-wrap course-name-wrap">
+              <label class="field-label" for="course-name">COURSE NAME</label>
+              <input class="text-input" id="course-name" name="courseName" type="text" maxlength="60" placeholder="e.g. Introduction to Computing" required>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label" for="course-credits">CREDITS</label>
+              <input class="text-input" id="course-credits" name="credits" type="number" min="0.5" max="30" step="0.5" placeholder="4" required>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label" for="course-grade">GRADE</label>
+              <select class="text-input" id="course-grade" name="grade" required>
+                <option value="A">A · 4.0</option>
+                <option value="A-">A− · 3.7</option>
+                <option value="B+">B+ · 3.3</option>
+                <option value="B">B · 3.0</option>
+                <option value="B-">B− · 2.7</option>
+                <option value="C+">C+ · 2.3</option>
+                <option value="C">C · 2.0</option>
+                <option value="D">D · 1.0</option>
+                <option value="F">F · 0.0</option>
+              </select>
+            </div>
+            <button class="button button-accent course-submit" type="submit" id="course-submit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-6-6h12"></path></svg><span>Add course</span></button>
+          </div>
+          <p class="form-message" id="course-form-message" role="status" aria-live="polite"></p>
+        </form>
+        <div class="course-list" id="course-list" aria-live="polite"></div>
+        <div class="empty-state course-empty" id="course-empty"><span class="empty-icon">＋</span><h3>Your course list starts here</h3><p>Add a course above to see your estimated GPA.</p></div>
+      </section>
+      <aside class="calculator-aside">
+        <article class="gpa-result-card">
+          <p class="eyebrow">WEIGHTED GPA</p>
+          <div class="gpa-score tabular-nums" id="gpa-score" aria-live="polite">0.00</div>
+          <p class="gpa-scale">out of 4.00</p>
+          <div class="gpa-divider"></div>
+          <p class="gpa-summary" id="gpa-summary">Add courses to calculate your estimate.</p>
+          <div class="credit-summary"><span>Total credits</span><strong id="total-credits">0</strong></div>
+          <p class="gpa-disclaimer">An estimate only. Your institution may use a different grading scale.</p>
+        </article>
+        <article class="panel scale-panel">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>Credit-weighted average</h2>
+          <p class="scale-copy">Each grade is multiplied by its course credits. The total grade points are divided by your total credits.</p>
+          <div class="formula-card">GPA = <span>Σ (grade points × credits)</span><i></i><span>total credits</span></div>
+        </article>
+      </aside>
+    </div>
+    <section class="calculator-note"><span class="note-icon" aria-hidden="true">✦</span><p><strong>A number is just one part of your story.</strong> Use this as a planning tool, not a measure of your worth. Your college may use another scale—check its guidelines for official results.</p></section>
+    <footer class="site-footer"><span>Made for curious minds.</span><span>© <span class="current-year"></span> DevPath Student Studio</span></footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

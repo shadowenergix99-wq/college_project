@@ -1,0 +1,14 @@
+{
+  "name": "devpath-student-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive, three-page web development study hub built with HTML, vanilla JavaScript, and Tailwind CSS.",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
